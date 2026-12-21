@@ -14,8 +14,15 @@ the patterns translate to any language.
 | 03 | [`03_search.ipynb`](notebooks/03_search.ipynb) | Fast vs. smart search; entity/keyword/sentiment/date/type filters |
 | 04 | [`04_research.ipynb`](notebooks/04_research.ipynb) | The AI Research Agent (streamed, cited answers) |
 | 05 | [`05_workflows.ipynb`](notebooks/05_workflows.ipynb) | Reproducible, templated research at scale |
+| 05a | [`05a_workflows.ipynb`](notebooks/05a_workflows.ipynb) | Workflows with inline citations: run inline and saved templates, then render `[n]` source markers and a Sources list from `GROUNDING` events |
+| 05 (async) | [`05_workflow_async.ipynb`](notebooks/05_workflow_async.ipynb) | The async Workflows API for production use: submit a run and get an `execution_id`, poll or stream it live (with `Last-Event-ID` resume), cancel and continue a run, list and delete stored runs |
 
 Work through them in order — each builds on the last.
+
+The synchronous Workflows endpoint (05, 05a) streams the run on the connection that
+started it and cancels the run if that connection drops. The async endpoint
+(`05_workflow_async`) runs independently of your connection and always stores the
+result, so prefer it for production integrations.
 
 ## Prerequisites
 
@@ -42,6 +49,7 @@ jupyter notebook   # or: jupyter lab
 | Search | `api.bigdata.com` | `POST /v1/search` |
 | Research Agent | `agents.bigdata.com` | `POST /v1/research-agent` (SSE) |
 | Workflows | `agents.bigdata.com` | `POST /v1/workflow/execute` (SSE) |
+| Workflows (async) | `agents.bigdata.com` | `POST /v1/workflow/execute/async`, then `GET /v1/workflow/executions/{execution_id}` or `GET /v1/workflow/execute/async/{execution_id}/stream` (SSE) |
 
 Authentication is via the `X-API-KEY` request header on every call.
 
